@@ -31,6 +31,6 @@
   </p>
 
   <a href="https://github.com/mijaleta/mijaleta/blob/main/.github/workflows/skyline.yml">
-    <img src="https://raw.githubusercontent.com/mijaleta/mijaleta/output/skyline.webp" width="100%" alt="My GitHub contributions over the last 12 months as a 3D skyline rendered in Blender, with my busiest day marked by a detection box, total contributions and streaks" />
+    <img src="https://raw.githubusercontent.com/mijaleta/mijaleta/output/skyline.webp" width="70%" alt="My GitHub contributions over the last 12 months as a 3D skyline rendered in Blender, with my busiest day marked by a detection box, total contributions and streaks" />
   </a>
 </div>

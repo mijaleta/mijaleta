@@ -72,6 +72,14 @@ I build production AI applications end to end: computer vision systems, RAG and 
 
 Also: C#, C++, Ruby, LangGraph, CrewAI, Groq API, Claude Code.
 
+## Contribution skyline
+
+<a href="https://github.com/mijaleta/mijaleta/blob/main/.github/workflows/skyline.yml">
+  <img src="https://raw.githubusercontent.com/mijaleta/mijaleta/output/skyline.webp" width="100%" alt="My GitHub contributions over the last 12 months as a 3D skyline rendered in Blender, with my busiest day marked by a detection box, total contributions and streaks" />
+</a>
+
+<sub>Rendered in Blender from my live contribution calendar and refreshed twice a day by a GitHub Actions workflow.</sub>
+
 ## Connect
 
 [Portfolio](https://miretu.vercel.app) · [LinkedIn](https://linkedin.com/in/miretu-jaleta-995b22231) · [Email](mailto:miratuujaallataa@gmail.com)

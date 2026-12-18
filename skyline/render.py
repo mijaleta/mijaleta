@@ -46,6 +46,11 @@ cmax = max(1, max(d["count"] for d in days))
 xs = lambda w: (w - (weeks - 1) / 2) * CELL
 ys = lambda r: (3 - r) * CELL                          # Sunday at the back, Saturday at the front
 height = lambda c: FLAT if c == 0 else HMIN + HMAX * math.log1p(c) / math.log1p(cmax)
+# Shade by quartiles of this calendar's own active days. GitHub's levels squash almost
+# everything into the lightest band when one day is a big outlier.
+active = sorted(d["count"] for d in days if d["count"]) or [1]
+q1, q2, q3 = (active[min(len(active) - 1, int(p * len(active)))] for p in (0.25, 0.5, 0.75))
+shade = lambda c: 0 if c == 0 else 1 if c <= q1 else 2 if c <= q2 else 3 if c <= q3 else 4
 peak_date, today = data["peak"]["date"], data["today"]
 
 # ------------------------------------------------------------------ scene
@@ -93,7 +98,7 @@ def add_box(bm, cx, cy, z0, z1, hx, hy, body, roof):
 bm = bmesh.new()
 boxes = {}
 for w, r, d in cells:
-    c, lv = d["count"], d["level"] or (1 if d["count"] else 0)
+    c, lv = d["count"], shade(d["count"])
     h = height(c)
     if c == 0:
         body = roof = 0

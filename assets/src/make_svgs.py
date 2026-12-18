@@ -1,5 +1,5 @@
-"""Build the SVG parts of the profile README: section headers, the "now" terminal,
-featured-work cards and the experience timeline.
+"""Build the generated parts of the profile README: section headers, the "What I work on"
+panel (assets/focus.webp, from the Blender tiles), featured-work cards and the experience timeline.
 
 The palette and fonts match the Blender renders (skyline/post.py). Fonts are subset to the
 glyphs each file uses and embedded as WOFF2, because an SVG shown through <img> cannot load
@@ -122,18 +122,16 @@ def tag(d, x, y, text, bg=EMERALD, fg=INK, size=12, face="monob", pad=8):
 
 # ---------------------------------------------------------------- section headers
 SECTIONS = [
-    ("01", "about", "Hello, I'm Miretu"),
-    ("02", "focus", "What I work on"),
-    ("03", "featured_work", "Featured work"),
-    ("04", "experience", "Experience"),
-    ("05", "tech_stack", "Tech stack"),
-    ("06", "contributions", "Contribution skyline"),
-    ("07", "contact", "Let's connect"),
+    ("01", "focus", "What I work on"),
+    ("02", "featured_work", "Featured work"),
+    ("03", "experience", "Experience"),
+    ("04", "tech_stack", "Tech stack"),
+    ("05", "contributions", "Contribution skyline"),
 ]
 
 
 def section_header(num, key, title):
-    W, H = 1120, 64
+    W, H = 1120, 46
     d = Doc(W, H, title)
     d.defs.append(
         f'<linearGradient id="line" x1="0" x2="1"><stop offset="0" stop-color="{EMERALD}" stop-opacity="0.9"/>'
@@ -143,79 +141,17 @@ def section_header(num, key, title):
         f'<stop offset="0.5" stop-color="{MINT}" stop-opacity="1"/><stop offset="1" stop-color="{MINT}" stop-opacity="0"/>'
         "</linearGradient>"
     )
-    panel(d, 0.5, 0.5, W - 1, H - 1, r=12)
+    panel(d, 0.5, 0.5, W - 1, H - 1, r=10)
     label = f"{num} · {key}"
-    tw = tag(d, 22, 21, label)
-    d.text(22 + tw + 18, 41, title, face="display", size=22, fill=WHITE)
-    d.text(W - 24, 39, "conf 0.99", size=12, fill=DIM, anchor="end")
-    d.add(f'<rect x="22" y="{H - 12}" width="{W - 44}" height="1.5" fill="url(#line)"/>')
-    d.defs.append(f'<clipPath id="inside"><rect x="22" y="0" width="{W - 44}" height="{H}"/></clipPath>')
+    tw = tag(d, 16, 12, label, size=11)
+    d.text(16 + tw + 14, 29, title, face="display", size=17, fill=WHITE)
+    d.add(f'<rect x="16" y="{H - 7}" width="{W - 32}" height="1" fill="url(#line)"/>')
+    d.defs.append(f'<clipPath id="inside"><rect x="16" y="0" width="{W - 32}" height="{H}"/></clipPath>')
     d.add(
-        f'<rect x="-160" y="{H - 13}" width="160" height="3.5" fill="url(#glint)" clip-path="url(#inside)">'
+        f'<rect x="-160" y="{H - 8}" width="160" height="3" fill="url(#glint)" clip-path="url(#inside)">'
         f'<animate attributeName="x" values="-160;{W};{W}" keyTimes="0;0.55;1" dur="7s" repeatCount="indefinite"/></rect>'
     )
-    brackets(d, 8, 8, W - 8, H - 8, EMERALD, length=10, width=1.5, opacity=0.55)
     d.save(f"h-{key}.svg")
-
-
-# ---------------------------------------------------------------- "now" terminal
-NOW = [
-    ("$ ", "whoami"),
-    ("", "miretu jaleta · senior AI software engineer · Addis Ababa, Ethiopia"),
-    ("$ ", "now"),
-    ("", "building computer-vision, RAG and full-stack systems at the Ethiopian AI Institute"),
-    ("", "authoring coding and science tasks that evaluate frontier AI models"),
-    ("$ ", "open_to --remote"),
-    ("", "contracts · full-time · AI engineering · full-stack · evaluation"),
-]
-
-
-def terminal():
-    W = 1120
-    line_h = 26
-    top = 64
-    H = top + len(NOW) * line_h + 6 + 18
-    d = Doc(W, H, "Terminal: who I am, what I am doing now, and what I am open to")
-    panel(d, 0.5, 0.5, W - 1, H - 1, r=14)
-    d.add(f'<rect x="0.5" y="0.5" width="{W - 1}" height="40" rx="14" fill="{BG2}"/>')
-    d.add(f'<rect x="0.5" y="26" width="{W - 1}" height="15" fill="{BG2}"/>')
-    d.add(f'<line x1="1" y1="40.5" x2="{W - 1}" y2="40.5" stroke="{EDGE}"/>')
-    for i, c in enumerate(("#FF5F57", "#FEBC2E", "#28C840")):
-        d.add(f'<circle cx="{24 + i * 20}" cy="20" r="6" fill="{c}"/>')
-    d.text(W / 2, 25, "~/miretu — zsh", size=12, fill=MUTED, anchor="middle")
-    t = 0.4
-    char_s = 0.028
-    for i, (prompt, body) in enumerate(NOW):
-        y = top + i * line_h + 6
-        is_cmd = bool(prompt)
-        full = prompt + body
-        width = len(full) * 15 * 0.6 + 4
-        dur = max(0.25, len(body) * char_s if is_cmd else 0.35)
-        cid = f"c{i}"
-        d.defs.append(
-            f'<clipPath id="{cid}"><rect x="30" y="{y - 18}" width="0" height="26">'
-            f'<animate attributeName="width" from="0" to="{width}" begin="{t:.2f}s" dur="{dur:.2f}s" '
-            f'fill="freeze" calcMode="discrete" values="{";".join(str(round(width * k / max(1, len(full)))) for k in range(len(full) + 1))}"/>'
-            "</rect></clipPath>"
-        )
-        d.add(f'<g clip-path="url(#{cid})">')
-        if is_cmd:
-            d.text(32, y, "$", face="monob", size=15, fill=EMERALD)
-            d.text(32 + 15 * 0.6 * 2, y, body, face="monob", size=15, fill=WHITE)
-        else:
-            d.text(32, y, body, size=15, fill=MINT if i != 1 else WHITE, extra='opacity="0.92"')
-        d.add("</g>")
-        t += dur + (0.35 if is_cmd else 0.15)
-    # blinking cursor under the last line
-    y = top + len(NOW) * line_h + 6
-    d.add(f'<g opacity="0"><animate attributeName="opacity" begin="{t:.2f}s" dur="0.01s" to="1" fill="freeze"/>')
-    d.text(32, y - 6, "$", face="monob", size=15, fill=EMERALD)
-    d.add(
-        f'<rect x="{32 + 15 * 0.6 * 2}" y="{y - 20}" width="9" height="18" fill="{EMERALD}">'
-        '<animate attributeName="opacity" values="1;1;0;0" keyTimes="0;0.5;0.5;1" dur="1.1s" repeatCount="indefinite"/></rect>'
-    )
-    d.add("</g>")
-    d.save("now.svg")
 
 
 # ---------------------------------------------------------------- featured work cards
@@ -355,10 +291,52 @@ def timeline():
     d.save("experience.svg")
 
 
+# ---------------------------------------------------------------- "What I work on" panel
+FOCUS = [
+    ("vision", "AI & Computer Vision", ["Detection and video-analysis", "pipelines, annotation,", "model deployment"]),
+    ("rag", "LLM & RAG apps", ["RAG chatbots and AI APIs,", "agents (LangGraph, CrewAI),", "Groq API, MCP"]),
+    ("stack", "Full-stack", ["Django, Java, Node.js,", "React + TypeScript,", "PostgreSQL, Docker, CI/CD"]),
+    ("evals", "Evaluation", ["SWE-bench and Terminal-", "Bench tasks, robust", "verifiers and tests"]),
+]
+
+
+def focus_panel():
+    """One rounded panel: the four Blender tiles with a title and a short caption under each."""
+    from PIL import Image, ImageDraw, ImageFont
+
+    S = 2  # draw at 2x, downsample for crisp text
+    W, H, R = 1120, 352, 14
+    img = Image.new("RGBA", (W * S, H * S), (0, 0, 0, 0))
+    dr = ImageDraw.Draw(img)
+    hexrgb = lambda h: tuple(int(h[i:i + 2], 16) for i in (1, 3, 5))
+    dr.rounded_rectangle((0, 0, W * S - 1, H * S - 1), radius=R * S, fill=hexrgb(BG), outline=hexrgb(EDGE), width=S)
+    f_title = ImageFont.truetype(os.path.join(FONTS, "Unbounded-Black.ttf"), 17 * S)
+    f_body = ImageFont.truetype(os.path.join(FONTS, "JetBrainsMono-Medium.ttf"), 13 * S)
+    col = W / 4
+    tile = 190
+    for i, (name, title, body) in enumerate(FOCUS):
+        cx = col * i + col / 2
+        t = Image.open(os.path.join(ROOT, "assets", f"{name}.webp")).convert("RGBA").resize((tile * S, tile * S), Image.LANCZOS)
+        img.alpha_composite(t, (int((cx - tile / 2) * S), 26 * S))
+        y = 26 + tile + 30
+        dr.text((cx * S, y * S), title, font=f_title, fill=hexrgb(WHITE), anchor="ms")
+        y += 26
+        for line in body:
+            dr.text((cx * S, y * S), line, font=f_body, fill=hexrgb(MUTED), anchor="ms")
+            y += 20
+    for i in range(1, 4):
+        x = int(col * i * S)
+        dr.line((x, 36 * S, x, (H - 36) * S), fill=hexrgb(EDGE), width=S)
+    out = img.resize((W, H), Image.LANCZOS)
+    path = os.path.join(ROOT, "assets", "focus.webp")
+    out.save(path, "WEBP", quality=92, method=6)
+    print(f"{path}  {os.path.getsize(path) / 1024:.1f} KB")
+
+
 if __name__ == "__main__":
     for s in SECTIONS:
         section_header(*s)
-    terminal()
+    focus_panel()
     for p in PROJECTS:
         card(p)
     timeline()

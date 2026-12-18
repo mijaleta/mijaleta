@@ -14,42 +14,13 @@
   </p>
 </div>
 
-<p><img src="assets/svg/h-about.svg" width="100%" alt="01 · about — Hello, I'm Miretu" /></p>
-
 I build production AI applications end to end: computer vision systems, RAG and LLM apps, full-stack platforms, and BI dashboards. I am equally at home on the back end and the front end. I also design RL environments and coding evaluations for AI model training, including SWE-bench-style and Terminal-Bench tasks.
 
-<img src="assets/svg/now.svg" width="100%" alt="Terminal. whoami: Miretu Jaleta, senior AI software engineer, Addis Ababa, Ethiopia. now: building computer-vision, RAG and full-stack systems at the Ethiopian AI Institute, and authoring coding and science tasks that evaluate frontier AI models. open_to --remote: contracts, full-time, AI engineering, full-stack, evaluation." />
+<img src="assets/svg/h-focus.svg" width="100%" alt="01 · focus — What I work on" />
 
-<p><img src="assets/svg/h-focus.svg" width="100%" alt="02 · focus — What I work on" /></p>
+<img src="assets/focus.webp" width="100%" alt="What I work on. AI and computer vision: detection and video-analysis pipelines, annotation, model deployment. LLM and RAG apps: RAG chatbots and AI APIs, agents with LangGraph and CrewAI, Groq API, MCP. Full-stack: Django, Java, Node.js, React with TypeScript, PostgreSQL, Docker, CI/CD. Evaluation: SWE-bench and Terminal-Bench tasks, robust verifiers and tests." />
 
-<table>
-  <tr>
-    <td width="50%" align="center" valign="top">
-      <img src="assets/vision.webp" width="150" alt="" /><br />
-      <b>AI &amp; Computer Vision</b><br />
-      Detection and video-analysis pipelines, video data annotation, model deployment.
-    </td>
-    <td width="50%" align="center" valign="top">
-      <img src="assets/rag.webp" width="150" alt="" /><br />
-      <b>LLM / RAG applications</b><br />
-      Retrieval-augmented chatbots and AI APIs, agents and agent workflows (LangGraph, CrewAI), Groq API, MCP.
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" align="center" valign="top">
-      <img src="assets/stack.webp" width="150" alt="" /><br />
-      <b>Full-stack engineering</b><br />
-      Django REST, Java, Node.js and Express, microservices (Redis Pub/Sub), React (TypeScript), Tailwind CSS, Bootstrap, PostgreSQL, MongoDB, Docker, GitLab CI/CD.
-    </td>
-    <td width="50%" align="center" valign="top">
-      <img src="assets/evals.webp" width="150" alt="" /><br />
-      <b>Evaluation engineering</b><br />
-      SWE-bench-style coding tasks, Terminal-Bench tasks, long-horizon RL tasks, deterministic verifiers and reward-hack-resistant tests (pytest, Vitest), benchmark design.
-    </td>
-  </tr>
-</table>
-
-<p><img src="assets/svg/h-featured_work.svg" width="100%" alt="03 · featured_work — Featured work" /></p>
+<img src="assets/svg/h-featured_work.svg" width="100%" alt="02 · featured_work — Featured work" />
 
 <p align="center">
   <a href="https://miretu.vercel.app"><img src="assets/svg/p-poultry.svg" width="49%" alt="Poultry Disease Detection: a computer-vision system that spots signs of disease in hens from farm video, built on video data I annotated in-house. Computer vision, video annotation, Python." /></a>
@@ -58,11 +29,11 @@ I build production AI applications end to end: computer vision systems, RAG and 
   <a href="https://miretu.vercel.app"><img src="assets/svg/p-digest.svg" width="49%" alt="daily-digest AI Agent: a personal generative-AI agent built on the Groq API with LangGraph and CrewAI." /></a>
 </p>
 
-<p><img src="assets/svg/h-experience.svg" width="100%" alt="04 · experience — Experience" /></p>
+<img src="assets/svg/h-experience.svg" width="100%" alt="03 · experience — Experience" />
 
 <img src="assets/svg/experience.svg" width="100%" alt="Experience: AI Task Author (contract) at AfterQuery and Tensium, 2026 to now; AI Task Author (contract) at RustLabs Experts, 2026 to now; Senior Full Stack Developer at the Ethiopian Artificial Intelligence Institute, 2025 to now; Senior Computer Vision Engineer there, 2024 to now; Senior Backend Developer at DrongoERP, 2024; Full-Stack Developer at Debo Engineering PLC, 2020 to 2024; B.Sc. Software Engineering, Jimma University, 2024." />
 
-<p><img src="assets/svg/h-tech_stack.svg" width="100%" alt="05 · tech_stack — Tech stack" /></p>
+<img src="assets/svg/h-tech_stack.svg" width="100%" alt="04 · tech_stack — Tech stack" />
 
 <p>
   <img src="https://img.shields.io/badge/Python-0B1220?style=for-the-badge&logo=python&logoColor=FFD43B" alt="Python" />
@@ -89,7 +60,7 @@ I build production AI applications end to end: computer vision systems, RAG and 
 
 Also: C#, C++, Ruby, LangGraph, CrewAI, Groq API, Claude Code.
 
-<p><img src="assets/svg/h-contributions.svg" width="100%" alt="06 · contributions — Contribution skyline" /></p>
+<img src="assets/svg/h-contributions.svg" width="100%" alt="05 · contributions — Contribution skyline" />
 
 <a href="https://github.com/mijaleta/mijaleta/blob/main/.github/workflows/skyline.yml">
   <img src="https://raw.githubusercontent.com/mijaleta/mijaleta/output/skyline.webp" width="100%" alt="My GitHub contributions over the last 12 months as a 3D skyline rendered in Blender, with my busiest day marked by a detection box, total contributions and streaks" />
@@ -97,13 +68,10 @@ Also: C#, C++, Ruby, LangGraph, CrewAI, Groq API, Claude Code.
 
 <sub>Rendered in Blender from my live contribution calendar and refreshed twice a day by a GitHub Actions workflow.</sub>
 
-<p><img src="assets/svg/h-contact.svg" width="100%" alt="07 · contact — Let's connect" /></p>
-
-[Portfolio](https://miretu.vercel.app) · [LinkedIn](https://linkedin.com/in/miretu-jaleta-995b22231) · [Email](mailto:miratuujaallataa@gmail.com)
-
-Open to remote contracts and full-time roles in full-stack and AI engineering, computer vision, and evaluation.
+<p align="center"><b>Open to remote contracts and full-time roles</b> in AI engineering, full-stack development, computer vision and evaluation.<br />
+<a href="https://miretu.vercel.app">Portfolio</a> · <a href="https://linkedin.com/in/miretu-jaleta-995b22231">LinkedIn</a> · <a href="mailto:miratuujaallataa@gmail.com">Email</a></p>
 
 <img src="assets/footer.webp" width="100%" alt="" />
 
-<p align="center"><sub>Hero, tiles and footer modelled and rendered in Blender (Cycles) from Python.</sub></p>
-<p align="center"><sub>Section headers, terminal, cards and timeline are animated SVGs built by <a href="assets/src/make_svgs.py">assets/src/make_svgs.py</a>.</sub></p>
+<p align="center"><sub>Hero, tiles and footer rendered in Blender (Cycles) from Python.</sub></p>
+<p align="center"><sub>Headers, cards and timeline are SVGs built by <a href="assets/src/make_svgs.py">assets/src/make_svgs.py</a>.</sub></p>

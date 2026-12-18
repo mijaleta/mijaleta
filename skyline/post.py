@@ -15,11 +15,12 @@ from PIL import Image, ImageDraw, ImageFont
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 FONT = lambda name, size: ImageFont.truetype(os.path.join(HERE, "fonts", name), size)
+# Sizes are for a 1120 px image shown ~600 px wide on the profile, so small text stays legible.
 F_BIG = FONT("Unbounded-Black.ttf", 40)
-F_NUM = FONT("Unbounded-Black.ttf", 22)
-F_TAG = FONT("JetBrainsMono-Bold.ttf", 13)
-F_LBL = FONT("JetBrainsMono-Bold.ttf", 11)
-F_SMALL = FONT("JetBrainsMono-Medium.ttf", 11)
+F_NUM = FONT("Unbounded-Black.ttf", 26)
+F_TAG = FONT("JetBrainsMono-Bold.ttf", 17)
+F_LBL = FONT("JetBrainsMono-Bold.ttf", 16)
+F_SMALL = FONT("JetBrainsMono-Medium.ttf", 16)
 
 EMERALD = (0, 214, 110)
 AMBER = (255, 138, 28)
@@ -113,8 +114,7 @@ def static_hud(size, data):
         x -= bw + 44
     # centre: freshness
     when = dt.date.fromisoformat(data["today"]).strftime("%-d %b %Y")
-    d.text((W / 2, H - 22), f"@{data['login']} · rendered in blender · updated {when}",
-           font=F_SMALL, fill=DIM, anchor="ms")
+    d.text((W / 2, H - 22), f"updated {when}", font=F_SMALL, fill=DIM, anchor="ms")
     return layer
 
 
@@ -127,7 +127,7 @@ def frame_overlay(size, data, proj, phase):
     for name, x, y in proj["months"]:
         if x - last_x < 40 or not (16 < x < size[0] - 16):
             continue
-        d.text((x, y + 15), name, font=F_SMALL, fill=(*MUTED, 210), anchor="ms")
+        d.text((x, y + 20), name, font=F_SMALL, fill=(*MUTED, 210), anchor="ms")
         last_x = x
     # detections
     peak = data["peak"]

@@ -1,6 +1,6 @@
 <div align="center">
   <a href="https://miretu.vercel.app">
-    <img src="assets/hero.webp" width="70%" alt="Miretu Jaleta — a 3D render of the name inside a computer-vision detection box labelled senior_ai_engineer 0.99, next to a slowly rotating neural lattice" />
+    <img src="assets/hero.webp" width="600" alt="Miretu Jaleta — a 3D render of the name inside a computer-vision detection box labelled senior_ai_engineer 0.99, next to a slowly rotating neural lattice" />
   </a>
 
   <h3>Senior AI Software Engineer · Senior Full-Stack Developer · Computer Vision Engineer</h3>
@@ -31,6 +31,6 @@
   </p>
 
   <a href="https://github.com/mijaleta/mijaleta/blob/main/.github/workflows/skyline.yml">
-    <img src="https://raw.githubusercontent.com/mijaleta/mijaleta/output/skyline.webp" width="70%" alt="My GitHub contributions over the last 12 months as a 3D skyline rendered in Blender, with my busiest day marked by a detection box, total contributions and streaks" />
+    <img src="https://raw.githubusercontent.com/mijaleta/mijaleta/output/skyline.webp" width="600" alt="My GitHub contributions over the last 12 months as a 3D skyline rendered in Blender, with my busiest day marked by a detection box, total contributions and streaks" />
   </a>
 </div>

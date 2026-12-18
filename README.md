@@ -1,38 +1,74 @@
-# Hi, I'm Miretu Jaleta 👋
+<div align="center">
+  <a href="https://miretu.vercel.app">
+    <img src="assets/hero.webp" width="100%" alt="Miretu Jaleta — a 3D render of the name inside a computer-vision detection box labelled senior_ai_engineer 0.99, next to a slowly rotating neural lattice" />
+  </a>
 
-**Senior AI Software Engineer, Senior Full-Stack Developer & Computer Vision Engineer** at the Ethiopian Artificial Intelligence Institute, based in Addis Ababa, Ethiopia.
+  <h3>Senior AI Software Engineer · Senior Full-Stack Developer · Computer Vision Engineer</h3>
+
+  <p>Ethiopian Artificial Intelligence Institute · Addis Ababa, Ethiopia</p>
+
+  <p>
+    <a href="https://miretu.vercel.app"><img src="https://img.shields.io/badge/Portfolio-miretu.vercel.app-00C46A?style=for-the-badge&labelColor=0B1220" alt="Portfolio: miretu.vercel.app" /></a>
+    <a href="https://linkedin.com/in/miretu-jaleta-995b22231"><img src="https://img.shields.io/badge/LinkedIn-miretu--jaleta-FF9A1F?style=for-the-badge&labelColor=0B1220" alt="LinkedIn: miretu-jaleta" /></a>
+    <a href="mailto:miratuujaallataa@gmail.com"><img src="https://img.shields.io/badge/Email-say_hello-E8EAF0?style=for-the-badge&labelColor=0B1220" alt="Email Miretu" /></a>
+  </p>
+</div>
 
 I build production AI applications end to end: computer vision systems, RAG and LLM apps, full-stack platforms, and BI dashboards. I am equally at home on the back end and the front end. I also design RL environments and coding evaluations for AI model training, including SWE-bench-style and Terminal-Bench tasks.
 
 ## What I work on
 
-- **AI & Computer Vision:** detection and video-analysis pipelines, video data annotation, model deployment
-- **LLM / RAG applications:** retrieval-augmented chatbots and AI APIs, agents and agent workflows (LangGraph, CrewAI), Groq API, MCP
-- **Full-stack engineering:** Django REST, Java, Node.js and Express, microservices (Redis Pub/Sub), React (TypeScript), Tailwind CSS, Bootstrap, PostgreSQL, MongoDB, Docker, GitLab CI/CD
-- **Evaluation engineering:** SWE-bench-style coding tasks, Terminal-Bench tasks, long-horizon RL tasks, deterministic verifiers and reward-hack-resistant tests (pytest, Vitest), benchmark design
+<table>
+  <tr>
+    <td width="50%" align="center" valign="top">
+      <img src="assets/vision.webp" width="150" alt="" /><br />
+      <b>AI &amp; Computer Vision</b><br />
+      Detection and video-analysis pipelines, video data annotation, model deployment.
+    </td>
+    <td width="50%" align="center" valign="top">
+      <img src="assets/rag.webp" width="150" alt="" /><br />
+      <b>LLM / RAG applications</b><br />
+      Retrieval-augmented chatbots and AI APIs, agents and agent workflows (LangGraph, CrewAI), Groq API, MCP.
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center" valign="top">
+      <img src="assets/stack.webp" width="150" alt="" /><br />
+      <b>Full-stack engineering</b><br />
+      Django REST, Java, Node.js and Express, microservices (Redis Pub/Sub), React (TypeScript), Tailwind CSS, Bootstrap, PostgreSQL, MongoDB, Docker, GitLab CI/CD.
+    </td>
+    <td width="50%" align="center" valign="top">
+      <img src="assets/evals.webp" width="150" alt="" /><br />
+      <b>Evaluation engineering</b><br />
+      SWE-bench-style coding tasks, Terminal-Bench tasks, long-horizon RL tasks, deterministic verifiers and reward-hack-resistant tests (pytest, Vitest), benchmark design.
+    </td>
+  </tr>
+</table>
 
 ## Tech stack
 
-![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white)
-![Django](https://img.shields.io/badge/Django-092E20?logo=django&logoColor=white)
-![Java](https://img.shields.io/badge/Java-ED8B00?logo=openjdk&logoColor=white)
-![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&logoColor=black)
-![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white)
-![Go](https://img.shields.io/badge/Go-00ADD8?logo=go&logoColor=white)
-![Rust](https://img.shields.io/badge/Rust-000000?logo=rust&logoColor=white)
-![C](https://img.shields.io/badge/C-A8B9CC?logo=c&logoColor=black)
-![React](https://img.shields.io/badge/React-20232A?logo=react&logoColor=61DAFB)
-![Node.js](https://img.shields.io/badge/Node.js-339933?logo=nodedotjs&logoColor=white)
-![Express](https://img.shields.io/badge/Express-000000?logo=express&logoColor=white)
-![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-06B6D4?logo=tailwindcss&logoColor=white)
-![Bootstrap](https://img.shields.io/badge/Bootstrap-7952B3?logo=bootstrap&logoColor=white)
-![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?logo=postgresql&logoColor=white)
-![MongoDB](https://img.shields.io/badge/MongoDB-47A248?logo=mongodb&logoColor=white)
-![Redis](https://img.shields.io/badge/Redis-DC382D?logo=redis&logoColor=white)
-![Docker](https://img.shields.io/badge/Docker-2496ED?logo=docker&logoColor=white)
-![Git](https://img.shields.io/badge/Git-F05032?logo=git&logoColor=white)
-![GitLab CI/CD](https://img.shields.io/badge/GitLab_CI%2FCD-FC6D26?logo=gitlab&logoColor=white)
-![Pytest](https://img.shields.io/badge/pytest-0A9EDC?logo=pytest&logoColor=white)
+<p>
+  <img src="https://img.shields.io/badge/Python-0B1220?style=for-the-badge&logo=python&logoColor=FFD43B" alt="Python" />
+  <img src="https://img.shields.io/badge/Django-0B1220?style=for-the-badge&logo=django&logoColor=44B78B" alt="Django" />
+  <img src="https://img.shields.io/badge/Java-0B1220?style=for-the-badge&logo=openjdk&logoColor=ED8B00" alt="Java" />
+  <img src="https://img.shields.io/badge/JavaScript-0B1220?style=for-the-badge&logo=javascript&logoColor=F7DF1E" alt="JavaScript" />
+  <img src="https://img.shields.io/badge/TypeScript-0B1220?style=for-the-badge&logo=typescript&logoColor=4F9BE8" alt="TypeScript" />
+  <img src="https://img.shields.io/badge/Go-0B1220?style=for-the-badge&logo=go&logoColor=00ADD8" alt="Go" />
+  <img src="https://img.shields.io/badge/Rust-0B1220?style=for-the-badge&logo=rust&logoColor=FFFFFF" alt="Rust" />
+  <img src="https://img.shields.io/badge/C-0B1220?style=for-the-badge&logo=c&logoColor=A8B9CC" alt="C" />
+  <img src="https://img.shields.io/badge/React-0B1220?style=for-the-badge&logo=react&logoColor=61DAFB" alt="React" />
+  <img src="https://img.shields.io/badge/Node.js-0B1220?style=for-the-badge&logo=nodedotjs&logoColor=5FA04E" alt="Node.js" />
+  <img src="https://img.shields.io/badge/Express-0B1220?style=for-the-badge&logo=express&logoColor=FFFFFF" alt="Express" />
+  <img src="https://img.shields.io/badge/Tailwind_CSS-0B1220?style=for-the-badge&logo=tailwindcss&logoColor=06B6D4" alt="Tailwind CSS" />
+  <img src="https://img.shields.io/badge/Bootstrap-0B1220?style=for-the-badge&logo=bootstrap&logoColor=A77BF3" alt="Bootstrap" />
+  <img src="https://img.shields.io/badge/PostgreSQL-0B1220?style=for-the-badge&logo=postgresql&logoColor=6C8CFF" alt="PostgreSQL" />
+  <img src="https://img.shields.io/badge/MongoDB-0B1220?style=for-the-badge&logo=mongodb&logoColor=47A248" alt="MongoDB" />
+  <img src="https://img.shields.io/badge/Redis-0B1220?style=for-the-badge&logo=redis&logoColor=FF4438" alt="Redis" />
+  <img src="https://img.shields.io/badge/Docker-0B1220?style=for-the-badge&logo=docker&logoColor=2496ED" alt="Docker" />
+  <img src="https://img.shields.io/badge/Git-0B1220?style=for-the-badge&logo=git&logoColor=F05032" alt="Git" />
+  <img src="https://img.shields.io/badge/GitLab_CI%2FCD-0B1220?style=for-the-badge&logo=gitlab&logoColor=FC6D26" alt="GitLab CI/CD" />
+  <img src="https://img.shields.io/badge/pytest-0B1220?style=for-the-badge&logo=pytest&logoColor=0A9EDC" alt="pytest" />
+</p>
 
 Also: C#, C++, Ruby, LangGraph, CrewAI, Groq API, Claude Code.
 
@@ -41,3 +77,7 @@ Also: C#, C++, Ruby, LangGraph, CrewAI, Groq API, Claude Code.
 [Portfolio](https://miretu.vercel.app) · [LinkedIn](https://linkedin.com/in/miretu-jaleta-995b22231) · [Email](mailto:miratuujaallataa@gmail.com)
 
 Open to remote contracts and full-time roles in full-stack and AI engineering, computer vision, and evaluation.
+
+<img src="assets/footer.webp" width="100%" alt="" />
+
+<p align="center"><sub>Hero, tiles and footer modelled and rendered in Blender (Cycles) from Python.</sub></p>

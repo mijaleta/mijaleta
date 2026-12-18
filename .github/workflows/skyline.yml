@@ -1,0 +1,66 @@
+name: Contribution skyline
+
+# Re-renders assets of the profile README in Blender from the live contribution calendar
+# and publishes them to the `output` branch (force-pushed, so it never grows).
+on:
+  schedule:
+    - cron: "41 9,21 * * *"  # twice a day: 12:41 and 00:41 in Addis Ababa
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "skyline/**"
+      - ".github/workflows/skyline.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: skyline
+  cancel-in-progress: true
+
+jobs:
+  render:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: skyline/requirements.txt
+
+      - name: Install Blender as a Python module
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends \
+            libx11-6 libxext6 libxrender1 libxfixes3 libxi6 libxxf86vm1 libxkbcommon0 \
+            libsm6 libice6 libgl1 libegl1 libvulkan1
+          pip install -r skyline/requirements.txt
+
+      - name: Fetch the contribution calendar
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python skyline/fetch.py "${{ github.repository_owner }}" data.json
+
+      - name: Render with Blender (Cycles)
+        run: python skyline/render.py data.json frames
+
+      - name: Composite
+        run: |
+          mkdir -p dist
+          python skyline/post.py data.json frames dist/skyline.webp --still dist/skyline.png
+
+      - name: Publish to the output branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd dist
+          git init -q -b output
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Contribution skyline $(date -u +%F)"
+          git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" output

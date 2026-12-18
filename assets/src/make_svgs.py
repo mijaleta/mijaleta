@@ -44,7 +44,7 @@ def font_css(texts):
         chars = "".join(sorted(set(texts.get(face, "")))) + " "
         if len(chars) <= 1:
             continue
-        font = TTFont(os.path.join(FONTS, fname))
+        font = TTFont(os.path.join(FONTS, fname), recalcTimestamp=False)  # keep output byte-stable
         opts = subset.Options()
         opts.flavor = "woff2"
         opts.layout_features = ["kern", "liga"]
@@ -122,11 +122,9 @@ def tag(d, x, y, text, bg=EMERALD, fg=INK, size=12, face="monob", pad=8):
 
 # ---------------------------------------------------------------- section headers
 SECTIONS = [
-    ("01", "focus", "What I work on"),
-    ("02", "featured_work", "Featured work"),
-    ("03", "experience", "Experience"),
-    ("04", "tech_stack", "Tech stack"),
-    ("05", "contributions", "Contribution skyline"),
+    ("01", "featured_work", "Featured work"),
+    ("02", "tech_stack", "Tech stack"),
+    ("03", "contributions", "Contribution skyline"),
 ]
 
 
@@ -336,7 +334,8 @@ def focus_panel():
 if __name__ == "__main__":
     for s in SECTIONS:
         section_header(*s)
-    focus_panel()
     for p in PROJECTS:
         card(p)
-    timeline()
+    # Not on the profile at the moment; run these to bring the sections back:
+    # focus_panel()  -> assets/focus.webp
+    # timeline()     -> assets/svg/experience.svg

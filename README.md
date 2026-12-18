@@ -1,6 +1,9 @@
 <div align="center">
   <a href="https://miretu.vercel.app">
-    <img src="assets/hero.webp" width="600" alt="Miretu Jaleta — a 3D render of the name inside a computer-vision detection box labelled senior_ai_engineer 0.99, next to a slowly rotating neural lattice" />
+    <picture>
+      <source media="(prefers-reduced-motion: reduce)" srcset="https://raw.githubusercontent.com/mijaleta/mijaleta/main/assets/hero-still.webp" />
+      <img src="assets/hero.webp" width="600" alt="Miretu Jaleta — a 3D render of the name inside a computer-vision detection box labelled senior_ai_engineer 0.99, next to a slowly rotating neural lattice" />
+    </picture>
   </a>
 
   <h3>Senior&nbsp;AI&nbsp;Software&nbsp;Engineer · Senior&nbsp;Full‑Stack&nbsp;Developer · Computer&nbsp;Vision&nbsp;Engineer</h3>
@@ -31,6 +34,9 @@
   </p>
 
   <a href="https://github.com/mijaleta/mijaleta/blob/main/.github/workflows/skyline.yml">
-    <img src="https://raw.githubusercontent.com/mijaleta/mijaleta/output/skyline.webp" width="600" alt="My GitHub contributions over the last 12 months as a 3D skyline rendered in Blender, with my busiest day marked by a detection box, total contributions and streaks" />
+    <picture>
+      <source media="(prefers-reduced-motion: reduce)" srcset="https://raw.githubusercontent.com/mijaleta/mijaleta/output/skyline.png" />
+      <img src="https://raw.githubusercontent.com/mijaleta/mijaleta/output/skyline.webp" width="600" alt="My GitHub contributions over the last 12 months as a 3D skyline rendered in Blender, with my busiest day marked by a detection box, total contributions and streaks" />
+    </picture>
   </a>
 </div>

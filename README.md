@@ -1,6 +1,6 @@
 <div align="center">
   <a href="https://miretu.vercel.app">
-    <img src="assets/hero.webp" width="100%" alt="Miretu Jaleta — a 3D render of the name inside a computer-vision detection box labelled senior_ai_engineer 0.99, next to a slowly rotating neural lattice" />
+    <img src="assets/hero.webp" width="70%" alt="Miretu Jaleta — a 3D render of the name inside a computer-vision detection box labelled senior_ai_engineer 0.99, next to a slowly rotating neural lattice" />
   </a>
 
   <h3>Senior AI Software Engineer · Senior Full-Stack Developer · Computer Vision Engineer</h3>

@@ -16,18 +16,18 @@
   <p>I build production AI applications end to end, from computer vision and RAG apps to full-stack platforms, plus AI evaluations (SWE-bench, Terminal-Bench). <b>Open to remote contracts and full-time roles.</b></p>
 
   <p>
-    <img src="https://img.shields.io/badge/Python-0B1220?style=for-the-badge&logo=python&logoColor=FFD43B" alt="Python" />
-    <img src="https://img.shields.io/badge/Django-0B1220?style=for-the-badge&logo=django&logoColor=44B78B" alt="Django" />
-    <img src="https://img.shields.io/badge/Java-0B1220?style=for-the-badge&logo=openjdk&logoColor=ED8B00" alt="Java" />
-    <img src="https://img.shields.io/badge/TypeScript-0B1220?style=for-the-badge&logo=typescript&logoColor=4F9BE8" alt="TypeScript" />
-    <img src="https://img.shields.io/badge/React-0B1220?style=for-the-badge&logo=react&logoColor=61DAFB" alt="React" />
-    <img src="https://img.shields.io/badge/Node.js-0B1220?style=for-the-badge&logo=nodedotjs&logoColor=5FA04E" alt="Node.js" />
-    <img src="https://img.shields.io/badge/PostgreSQL-0B1220?style=for-the-badge&logo=postgresql&logoColor=6C8CFF" alt="PostgreSQL" />
-    <img src="https://img.shields.io/badge/MongoDB-0B1220?style=for-the-badge&logo=mongodb&logoColor=47A248" alt="MongoDB" />
-    <img src="https://img.shields.io/badge/Redis-0B1220?style=for-the-badge&logo=redis&logoColor=FF4438" alt="Redis" />
-    <img src="https://img.shields.io/badge/Docker-0B1220?style=for-the-badge&logo=docker&logoColor=2496ED" alt="Docker" />
-    <img src="https://img.shields.io/badge/GitLab_CI%2FCD-0B1220?style=for-the-badge&logo=gitlab&logoColor=FC6D26" alt="GitLab CI/CD" />
-    <img src="https://img.shields.io/badge/pytest-0B1220?style=for-the-badge&logo=pytest&logoColor=0A9EDC" alt="pytest" />
+    <img src="https://img.shields.io/badge/Python-0B1220?style=flat-square&logo=python&logoColor=FFD43B" alt="Python" />
+    <img src="https://img.shields.io/badge/Django-0B1220?style=flat-square&logo=django&logoColor=44B78B" alt="Django" />
+    <img src="https://img.shields.io/badge/Java-0B1220?style=flat-square&logo=openjdk&logoColor=ED8B00" alt="Java" />
+    <img src="https://img.shields.io/badge/TypeScript-0B1220?style=flat-square&logo=typescript&logoColor=4F9BE8" alt="TypeScript" />
+    <img src="https://img.shields.io/badge/React-0B1220?style=flat-square&logo=react&logoColor=61DAFB" alt="React" />
+    <img src="https://img.shields.io/badge/Node.js-0B1220?style=flat-square&logo=nodedotjs&logoColor=5FA04E" alt="Node.js" />
+    <img src="https://img.shields.io/badge/PostgreSQL-0B1220?style=flat-square&logo=postgresql&logoColor=6C8CFF" alt="PostgreSQL" />
+    <img src="https://img.shields.io/badge/MongoDB-0B1220?style=flat-square&logo=mongodb&logoColor=47A248" alt="MongoDB" />
+    <img src="https://img.shields.io/badge/Redis-0B1220?style=flat-square&logo=redis&logoColor=FF4438" alt="Redis" />
+    <img src="https://img.shields.io/badge/Docker-0B1220?style=flat-square&logo=docker&logoColor=2496ED" alt="Docker" />
+    <img src="https://img.shields.io/badge/GitLab_CI%2FCD-0B1220?style=flat-square&logo=gitlab&logoColor=FC6D26" alt="GitLab CI/CD" />
+    <img src="https://img.shields.io/badge/pytest-0B1220?style=flat-square&logo=pytest&logoColor=0A9EDC" alt="pytest" />
   </p>
 
   <a href="https://github.com/mijaleta/mijaleta/blob/main/.github/workflows/skyline.yml">

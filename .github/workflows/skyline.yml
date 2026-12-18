@@ -52,6 +52,8 @@ jobs:
         run: |
           mkdir -p dist
           python skyline/post.py data.json frames dist/skyline.webp --still dist/skyline.png
+          # light still for visitors who ask their OS to reduce motion (the README's <picture> source)
+          python -c "from PIL import Image; Image.open('dist/skyline.png').save('dist/skyline-still.webp', quality=88, method=6)"
 
       - name: Publish to the output branch
         env:

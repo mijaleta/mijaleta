@@ -3,9 +3,9 @@
     <img src="assets/hero.webp" width="600" alt="Miretu Jaleta — a 3D render of the name inside a computer-vision detection box labelled senior_ai_engineer 0.99, next to a slowly rotating neural lattice" />
   </a>
 
-  <h3>Senior AI Software Engineer · Senior Full-Stack Developer · Computer Vision Engineer</h3>
+  <h3>Senior&nbsp;AI&nbsp;Software&nbsp;Engineer · Senior&nbsp;Full‑Stack&nbsp;Developer · Computer&nbsp;Vision&nbsp;Engineer</h3>
 
-  <p>Ethiopian Artificial Intelligence Institute · Addis Ababa, Ethiopia · UTC+3</p>
+  <p>Ethiopian Artificial Intelligence Institute · Addis&nbsp;Ababa,&nbsp;Ethiopia · UTC+3</p>
 
   <p>
     <a href="https://miretu.vercel.app"><img src="https://img.shields.io/badge/Portfolio-miretu.vercel.app-00C46A?style=for-the-badge&labelColor=0B1220" alt="Portfolio: miretu.vercel.app" /></a>
@@ -13,7 +13,7 @@
     <a href="mailto:miratuujaallataa@gmail.com"><img src="https://img.shields.io/badge/Email-say_hello-E8EAF0?style=for-the-badge&labelColor=0B1220" alt="Email Miretu" /></a>
   </p>
 
-  <p>I build production AI applications end to end, from computer vision and RAG apps to full-stack platforms, plus AI evaluations (SWE-bench, Terminal-Bench). <b>Open to remote contracts and full-time roles.</b></p>
+  <p>I build production AI applications end to end, from computer vision and RAG apps to full‑stack platforms, plus AI evaluations (SWE‑bench, Terminal‑Bench). <b>Open to remote contracts and full-time roles.</b></p>
 
   <p>
     <img src="https://img.shields.io/badge/Python-0B1220?style=flat-square&logo=python&logoColor=FFD43B" alt="Python" />

@@ -12,44 +12,25 @@
     <a href="https://linkedin.com/in/miretu-jaleta-995b22231"><img src="https://img.shields.io/badge/LinkedIn-miretu--jaleta-FF9A1F?style=for-the-badge&labelColor=0B1220" alt="LinkedIn: miretu-jaleta" /></a>
     <a href="mailto:miratuujaallataa@gmail.com"><img src="https://img.shields.io/badge/Email-say_hello-E8EAF0?style=for-the-badge&labelColor=0B1220" alt="Email Miretu" /></a>
   </p>
+
+  <p>I build production AI applications end to end, from computer vision and RAG apps to full-stack platforms, and I design coding evaluations for AI model training. <b>Open to remote contracts and full-time roles.</b></p>
+
+  <p>
+    <img src="https://img.shields.io/badge/Python-0B1220?style=for-the-badge&logo=python&logoColor=FFD43B" alt="Python" />
+    <img src="https://img.shields.io/badge/Django-0B1220?style=for-the-badge&logo=django&logoColor=44B78B" alt="Django" />
+    <img src="https://img.shields.io/badge/Java-0B1220?style=for-the-badge&logo=openjdk&logoColor=ED8B00" alt="Java" />
+    <img src="https://img.shields.io/badge/TypeScript-0B1220?style=for-the-badge&logo=typescript&logoColor=4F9BE8" alt="TypeScript" />
+    <img src="https://img.shields.io/badge/React-0B1220?style=for-the-badge&logo=react&logoColor=61DAFB" alt="React" />
+    <img src="https://img.shields.io/badge/Node.js-0B1220?style=for-the-badge&logo=nodedotjs&logoColor=5FA04E" alt="Node.js" />
+    <img src="https://img.shields.io/badge/PostgreSQL-0B1220?style=for-the-badge&logo=postgresql&logoColor=6C8CFF" alt="PostgreSQL" />
+    <img src="https://img.shields.io/badge/MongoDB-0B1220?style=for-the-badge&logo=mongodb&logoColor=47A248" alt="MongoDB" />
+    <img src="https://img.shields.io/badge/Redis-0B1220?style=for-the-badge&logo=redis&logoColor=FF4438" alt="Redis" />
+    <img src="https://img.shields.io/badge/Docker-0B1220?style=for-the-badge&logo=docker&logoColor=2496ED" alt="Docker" />
+    <img src="https://img.shields.io/badge/GitLab_CI%2FCD-0B1220?style=for-the-badge&logo=gitlab&logoColor=FC6D26" alt="GitLab CI/CD" />
+    <img src="https://img.shields.io/badge/pytest-0B1220?style=for-the-badge&logo=pytest&logoColor=0A9EDC" alt="pytest" />
+  </p>
+
+  <a href="https://github.com/mijaleta/mijaleta/blob/main/.github/workflows/skyline.yml">
+    <img src="https://raw.githubusercontent.com/mijaleta/mijaleta/output/skyline.webp" width="100%" alt="My GitHub contributions over the last 12 months as a 3D skyline rendered in Blender, with my busiest day marked by a detection box, total contributions and streaks" />
+  </a>
 </div>
-
-<p align="center">I build production AI applications end to end, from computer vision and RAG apps to full-stack platforms, and I design coding evaluations for AI model training.</p>
-
-<img src="assets/svg/h-featured_work.svg" width="100%" alt="01 · featured_work — Featured work" />
-
-<p align="center">
-  <a href="https://miretu.vercel.app"><img src="assets/svg/p-poultry.svg" width="49%" alt="Poultry Disease Detection: a computer-vision system that spots signs of disease in hens from farm video, built on video data I annotated in-house. Computer vision, video annotation, Python." /></a>
-  <a href="https://miretu.vercel.app"><img src="assets/svg/p-prosecutors.svg" width="49%" alt="Prosecutors Information and Service Platform: a microservice platform with document authentication, registration and licensing; I remediated its security-audit findings. Django REST, microservices, Redis Pub/Sub." /></a>
-  <a href="https://miretu.vercel.app"><img src="assets/svg/p-afaan.svg" width="49%" alt="Afaan Oromo NLP Dataset: a dataset for natural-language processing in Afaan Oromo, a widely spoken language with very few NLP resources." /></a>
-  <a href="https://miretu.vercel.app"><img src="assets/svg/p-digest.svg" width="49%" alt="daily-digest AI Agent: a personal generative-AI agent built on the Groq API with LangGraph and CrewAI." /></a>
-</p>
-
-<img src="assets/svg/h-tech_stack.svg" width="100%" alt="02 · tech_stack — Tech stack" />
-
-<p align="center">
-  <img src="https://img.shields.io/badge/Python-0B1220?style=for-the-badge&logo=python&logoColor=FFD43B" alt="Python" />
-  <img src="https://img.shields.io/badge/Django-0B1220?style=for-the-badge&logo=django&logoColor=44B78B" alt="Django" />
-  <img src="https://img.shields.io/badge/Java-0B1220?style=for-the-badge&logo=openjdk&logoColor=ED8B00" alt="Java" />
-  <img src="https://img.shields.io/badge/TypeScript-0B1220?style=for-the-badge&logo=typescript&logoColor=4F9BE8" alt="TypeScript" />
-  <img src="https://img.shields.io/badge/React-0B1220?style=for-the-badge&logo=react&logoColor=61DAFB" alt="React" />
-  <img src="https://img.shields.io/badge/Node.js-0B1220?style=for-the-badge&logo=nodedotjs&logoColor=5FA04E" alt="Node.js" />
-  <img src="https://img.shields.io/badge/PostgreSQL-0B1220?style=for-the-badge&logo=postgresql&logoColor=6C8CFF" alt="PostgreSQL" />
-  <img src="https://img.shields.io/badge/MongoDB-0B1220?style=for-the-badge&logo=mongodb&logoColor=47A248" alt="MongoDB" />
-  <img src="https://img.shields.io/badge/Redis-0B1220?style=for-the-badge&logo=redis&logoColor=FF4438" alt="Redis" />
-  <img src="https://img.shields.io/badge/Docker-0B1220?style=for-the-badge&logo=docker&logoColor=2496ED" alt="Docker" />
-  <img src="https://img.shields.io/badge/GitLab_CI%2FCD-0B1220?style=for-the-badge&logo=gitlab&logoColor=FC6D26" alt="GitLab CI/CD" />
-  <img src="https://img.shields.io/badge/pytest-0B1220?style=for-the-badge&logo=pytest&logoColor=0A9EDC" alt="pytest" />
-</p>
-
-<img src="assets/svg/h-contributions.svg" width="100%" alt="03 · contributions — Contribution skyline" />
-
-<a href="https://github.com/mijaleta/mijaleta/blob/main/.github/workflows/skyline.yml">
-  <img src="https://raw.githubusercontent.com/mijaleta/mijaleta/output/skyline.webp" width="100%" alt="My GitHub contributions over the last 12 months as a 3D skyline rendered in Blender, with my busiest day marked by a detection box, total contributions and streaks" />
-</a>
-
-<p align="center"><sub>Rendered in Blender from my live contribution calendar · refreshed twice a day</sub></p>
-
-<p align="center"><b>Open to remote contracts and full-time roles</b> in AI and full-stack engineering.</p>
-
-<img src="assets/footer.webp" width="100%" alt="" />

@@ -36,6 +36,9 @@ degrades the numbers instead of breaking the daily image.
 ### 2. `render.py` — the 3D pass
 
 Builds the scene procedurally in Blender and renders with Cycles at 1120×440, 48 frames, 24 samples.
+The layout arithmetic lives in `geometry.py`, which imports no Blender, so where a bar sits and how
+tall and bright it is can be tested directly — the part that can be wrong while the picture still
+looks perfectly plausible.
 
 Two decisions worth calling out:
 
@@ -90,14 +93,15 @@ render 439 s, compositing 5 s — about nine minutes end to end, comfortably ins
 
 ## Tests
 
-31 cases over the two stages that can be wrong without anything crashing: the numbers the
-skyline claims, and where the labels land. Stdlib `unittest`, no network, no Blender.
+58 cases over the three things that can be wrong without anything crashing: the numbers the
+skyline claims, where each bar sits, and where the labels land. Stdlib `unittest`, no network,
+no Blender.
 
 ```bash
 python -m unittest discover -s skyline -v
 ```
 
-`test_fetch.py` is stdlib-only, so the workflow runs it **before** installing Blender — a mistake
+`test_fetch.py` and `test_geometry.py` are stdlib-only, so the workflow runs them **before** installing Blender — a mistake
 there costs seconds instead of the seven-minute render. `test_post.py` needs OpenCV and Pillow and
 runs straight after the install, still ahead of the render.
 

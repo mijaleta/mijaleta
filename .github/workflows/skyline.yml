@@ -35,9 +35,12 @@ jobs:
           cache: pip
           cache-dependency-path: skyline/requirements.txt
 
-      # stdlib only, so it runs before any install and fails in seconds rather than after the render
-      - name: Test the fetch logic
-        run: python -m unittest discover -s skyline -p 'test_fetch.py'
+      # stdlib only, so these run before any install and fail in seconds rather than after the
+      # render. test_post.py is excluded here because post.py needs OpenCV; it runs after the install.
+      - name: Test the data and layout logic
+        run: |
+          python -m unittest discover -s skyline -p 'test_fetch.py'
+          python -m unittest discover -s skyline -p 'test_geometry.py'
 
       - name: Install Blender as a Python module
         run: |

@@ -9,6 +9,8 @@ import json
 import math
 import os
 
+import geometry  # the pure layout maths, kept importable without bpy so it can be tested
+
 import bpy  # must come first: it puts bmesh and bpy_extras on the path
 import bmesh
 from bpy_extras.object_utils import world_to_camera_view
@@ -17,9 +19,8 @@ from mathutils import Vector
 W_PX, H_PX = 1120, 440
 EMERALD = (0.0, 1.0, 0.40)
 AMBER = (1.0, 0.40, 0.02)
-CELL, HALF = 0.34, 0.13           # grid pitch and half bar width
-HMIN, HMAX, FLAT = 0.2, 3.3, 0.045
-PLINTH = 0.2
+CELL, HALF, HMIN, HMAX, FLAT, PLINTH = (
+    geometry.CELL, geometry.HALF, geometry.HMIN, geometry.HMAX, geometry.FLAT, geometry.PLINTH)
 
 ap = argparse.ArgumentParser()
 ap.add_argument("data")
@@ -36,23 +37,14 @@ data = json.load(open(args.data))
 days = data["days"]
 
 # ------------------------------------------------------------------ layout
-d_first = dt.date.fromisoformat(days[0]["date"])
-row = lambda d: (d.weekday() + 1) % 7                  # GitHub rows: Sunday = 0
-sunday0 = d_first - dt.timedelta(days=row(d_first))
-cells = []
-for d in days:
-    date = dt.date.fromisoformat(d["date"])
-    cells.append(((date - sunday0).days // 7, row(date), d))
+cells = geometry.cells(days)
 weeks = max(c[0] for c in cells) + 1
 cmax = max(1, max(d["count"] for d in days))
-xs = lambda w: (w - (weeks - 1) / 2) * CELL
-ys = lambda r: (3 - r) * CELL                          # Sunday at the back, Saturday at the front
-height = lambda c: FLAT if c == 0 else HMIN + HMAX * math.log1p(c) / math.log1p(cmax)
-# Shade by quartiles of this calendar's own active days. GitHub's levels squash almost
-# everything into the lightest band when one day is a big outlier.
-active = sorted(d["count"] for d in days if d["count"]) or [1]
-q1, q2, q3 = (active[min(len(active) - 1, int(p * len(active)))] for p in (0.25, 0.5, 0.75))
-shade = lambda c: 0 if c == 0 else 1 if c <= q1 else 2 if c <= q2 else 3 if c <= q3 else 4
+quarts = geometry.quartiles(d["count"] for d in days)
+xs = lambda w: geometry.x_of(w, weeks)
+ys = geometry.y_of
+height = lambda c: geometry.height(c, cmax)
+shade = lambda c: geometry.shade(c, quarts)
 peak_date, today = data["peak"]["date"], data["today"]
 
 # ------------------------------------------------------------------ scene

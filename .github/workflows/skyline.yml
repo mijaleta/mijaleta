@@ -11,6 +11,8 @@ on:
     paths:
       - "skyline/**"
       - ".github/workflows/skyline.yml"
+      # prose cannot change the image; a docs edit should not spend eight minutes of Blender
+      - "!skyline/**.md"
 
 permissions:
   contents: write

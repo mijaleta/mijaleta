@@ -58,17 +58,29 @@ def from_graphql(token, login):
 
 
 def from_public_page(login):
-    """Fallback: parse the public calendar fragment that github.com/LOGIN renders."""
+    """Fallback: parse the public calendar fragment that github.com/LOGIN renders.
+
+    This markup is undocumented and can change without notice. Every count here comes from a
+    tooltip, so if the tooltip element or its wording changes, each day silently reads as zero
+    and the day count alone still looks healthy. Publishing a skyline of zeros over a good one
+    is worse than skipping a run, so anything unreadable raises instead.
+    """
     html = http(f"https://github.com/users/{login}/contributions", headers={"X-Requested-With": "XMLHttpRequest"}).decode()
     tips = {m.group(1): m.group(2) for m in re.finditer(r'<tool-tip[^>]*\bfor="([^"]+)"[^>]*>([^<]*)</tool-tip>', html)}
-    days = []
+    days, unreadable = [], 0
     for tag in re.findall(r"<td\b[^>]*data-date=[^>]*>", html):
         attr = dict(re.findall(r'([\w-]+)="([^"]*)"', tag))
-        m = re.match(r"\s*(\d[\d,]*) contribution", tips.get(attr.get("id", ""), ""))
+        tip = tips.get(attr.get("id", ""), "")
+        m = re.match(r"\s*(\d[\d,]*) contribution", tip)
+        # "No contributions on ..." is a real empty day; anything else means the shape moved
+        if m is None and not re.match(r"\s*No contributions\b", tip):
+            unreadable += 1
         days.append({"date": attr["data-date"], "count": int(m.group(1).replace(",", "")) if m else 0,
                      "level": int(attr.get("data-level", 0))})
     if len(days) < 300:
         raise RuntimeError(f"could not read the public calendar ({len(days)} days)")
+    if unreadable:
+        raise RuntimeError(f"the public calendar's markup has changed: {unreadable} of {len(days)} days unreadable")
     days.sort(key=lambda d: d["date"])
     return days, {d["date"]: d["count"] for d in days}, "last-year"
 

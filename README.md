@@ -16,7 +16,7 @@
 
   <p>I build production AI applications end to end, from computer vision and RAG apps to full‑stack platforms, plus AI evaluations (SWE‑bench, Terminal‑Bench). <b>Open to remote contracts and full-time roles.</b></p>
 
-  <p><small>Python &nbsp;·  Django &nbsp;·  Java &nbsp;·  TypeScript &nbsp;·  React &nbsp;·  Node.js &nbsp;·  PostgreSQL &nbsp;·  MongoDB &nbsp;·  Redis &nbsp;·  Docker &nbsp;·  GitLab&nbsp;CI &nbsp;·  pytest</small></p>
+  <p><sub>Python</sub> <sub>·</sub> <sub>Django</sub> <sub>·</sub> <sub>Java</sub> <sub>·</sub> <sub>TypeScript</sub> <sub>·</sub> <sub>React</sub> <sub>·</sub> <sub>Node.js</sub> <sub>·</sub> <sub>PostgreSQL</sub> <sub>·</sub> <sub>MongoDB</sub> <sub>·</sub> <sub>Redis</sub> <sub>·</sub> <sub>Docker</sub> <sub>·</sub> <sub>GitLab&nbsp;CI</sub> <sub>·</sub> <sub>pytest</sub></p>
 
   <p>
     <a href="https://github.com/mijaleta/mijaleta/blob/main/.github/workflows/skyline.yml">

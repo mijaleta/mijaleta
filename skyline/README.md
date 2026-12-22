@@ -19,6 +19,13 @@ fetch.py  ──>  data.json  ──>  render.py  ──>  frames/*.png + projec
                                                post.py  ──>  skyline.webp  (+ .png, -still.webp)
 ```
 
+### When it fails
+
+Both guards below fail the run rather than publish something wrong, which leaves the previous
+image in place — stale beats incorrect. Because a scheduled run then fails unattended, the
+workflow opens an issue labelled `skyline` pointing at the run, and files no further one while
+that issue stays open. A failed *push* run opens nothing: you are already looking.
+
 ### 1. `fetch.py` — the data
 
 Pulls the contribution calendar from GitHub's GraphQL API, then walks every year in

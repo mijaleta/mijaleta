@@ -16,6 +16,7 @@ on:
 
 permissions:
   contents: write
+  issues: write     # so a failed scheduled render can say so somewhere visible
 
 concurrency:
   group: skyline
@@ -76,3 +77,29 @@ jobs:
           git add -A
           git commit -q -m "Contribution skyline $(date -u +%F)"
           git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" output
+
+      # fetch.py and post.py now refuse to publish bad data or a dead render, so a scheduled run
+      # can fail and leave the skyline quietly frozen. Put that somewhere it will be noticed.
+      # Only one open issue at a time: this runs twice a day and must not file a duplicate each time.
+      - name: Say so if the scheduled render failed
+        if: failure() && github.event_name == 'schedule'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          open=$(gh issue list --label skyline --state open --limit 1 --json number --jq '.[].number')
+          if [ -n "$open" ]; then
+            echo "skyline issue #$open is already open; not filing another"
+            exit 0
+          fi
+          gh label create skyline --color B60205 --description "Contribution skyline pipeline" || true
+          printf '%s\n' \
+            "The scheduled run did not publish, so the skyline on the profile is frozen at its last good image." \
+            "" \
+            "That is deliberate: fetch.py and post.py refuse to publish unreadable data or a dead render rather than overwrite a good one. It still needs a look." \
+            "" \
+            "Run: $RUN_URL" \
+            "" \
+            "Likely causes: GitHub changed the contribution calendar markup, or a dependency upgrade broke the Blender scene. Re-run the workflow once it is fixed; no further issue will be filed while this one stays open." \
+            > body.md
+          gh issue create --label skyline --title "Contribution skyline: the scheduled render failed" --body-file body.md

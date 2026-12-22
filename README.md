@@ -2,7 +2,7 @@
   <a href="https://miretu.vercel.app">
     <picture>
       <source media="(prefers-reduced-motion: reduce)" srcset="https://raw.githubusercontent.com/mijaleta/mijaleta/main/assets/hero-still.webp" />
-      <img src="assets/hero.webp" width="600" alt="Miretu Jaleta — a 3D render of the name inside a computer-vision detection box labelled senior_ai_engineer 0.99, next to a slowly rotating neural lattice" />
+      <img src="https://raw.githubusercontent.com/mijaleta/mijaleta/main/assets/hero.webp" width="600" alt="Miretu Jaleta — a 3D render of the name inside a computer-vision detection box labelled senior_ai_engineer 0.99, next to a slowly rotating neural lattice" />
     </picture>
   </a>
 

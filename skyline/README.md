@@ -72,6 +72,19 @@ Measured on a `ubuntu-24.04` runner: installing `bpy` 47 s, fetching 3 s, the 48
 render 439 s, compositing 5 s — about nine minutes end to end, comfortably inside the job's
 40-minute timeout.
 
+## Tests
+
+`fetch.py` decides which numbers the skyline shows, and its fallback parses undocumented markup,
+so it carries a test suite — stdlib `unittest`, no network, no Blender:
+
+```bash
+python -m unittest discover -s skyline -v
+```
+
+The workflow runs it before installing Blender, so a mistake there costs seconds rather than the
+seven-minute render. The drift cases are regressions: they fail against the version of `fetch.py`
+that would silently read a changed calendar as a year of zeros.
+
 ## Fonts
 
 [JetBrains Mono](fonts/OFL-JetBrainsMono.txt) and [Unbounded](fonts/OFL-Unbounded.txt),

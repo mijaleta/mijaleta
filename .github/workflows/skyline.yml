@@ -32,6 +32,10 @@ jobs:
           cache: pip
           cache-dependency-path: skyline/requirements.txt
 
+      # stdlib only, so it runs before any install and fails in seconds rather than after the render
+      - name: Test the fetch logic
+        run: python -m unittest discover -s skyline
+
       - name: Install Blender as a Python module
         run: |
           sudo apt-get update -qq

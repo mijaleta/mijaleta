@@ -186,12 +186,32 @@ def check(frames, size):
             raise RuntimeError(f"every frame is identical ({moved:.2f} mean difference): the animation did not run")
 
 
+def verify_written(path, frames, size):
+    """Re-open what was just written.
+
+    check() inspects frames in memory; this inspects the file, so a truncated or corrupt
+    encode fails the run instead of being force-pushed over a good image. Measured: Pillow
+    raises on open() for both a truncated file and one with corrupt later frames, so today
+    that call alone is what catches it. The seek is kept so the check states its intent —
+    that the file decodes end to end — rather than resting on open() staying eager.
+    """
+    with Image.open(path) as im:
+        if im.size != tuple(size):
+            raise RuntimeError(f"{path}: wrote {im.size}, expected {tuple(size)}")
+        n = getattr(im, "n_frames", 1)
+        if n != len(frames):
+            raise RuntimeError(f"{path}: wrote {n} frames, expected {len(frames)}")
+        im.seek(n - 1)
+        im.convert("RGB")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("data")
     ap.add_argument("frames")
     ap.add_argument("out")
     ap.add_argument("--still")
+    ap.add_argument("--still-webp", help="single-frame WebP for prefers-reduced-motion")
     ap.add_argument("--quality", type=int, default=82)
     a = ap.parse_args()
     data = json.load(open(a.data))
@@ -208,9 +228,16 @@ def main():
     check(frames, (W, H))
     if a.still:
         frames[0].save(a.still)
+        verify_written(a.still, frames[:1], (W, H))
+    if a.still_webp:
+        frames[0].save(a.still_webp, quality=88, method=6)
+        verify_written(a.still_webp, frames[:1], (W, H))
     frames[0].save(a.out, save_all=True, append_images=frames[1:], duration=67, loop=0,
                    quality=a.quality, method=4, minimize_size=True)
-    print(a.out, len(frames), "frames", os.path.getsize(a.out) // 1024, "KB")
+    verify_written(a.out, frames, (W, H))
+    for f in (a.out, a.still, a.still_webp):
+        if f:
+            print(f, os.path.getsize(f) // 1024, "KB")
 
 
 if __name__ == "__main__":

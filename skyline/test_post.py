@@ -10,7 +10,9 @@ of the image, or the rounded corners and vignette inverting. Nothing here checks
 result looks good — only that it lands where it is supposed to.
 """
 import os
+import shutil
 import sys
+import tempfile
 import unittest
 
 import numpy as np
@@ -152,6 +154,55 @@ class RenderGuard(unittest.TestCase):
     def test_a_single_frame_is_not_called_frozen(self):
         """--only renders one frame; that is not a broken animation."""
         post.check(self.frames(n=1), (W, H))
+
+
+class WrittenFiles(unittest.TestCase):
+    """check() inspects frames in memory; verify_written() inspects the bytes on disk."""
+
+    def setUp(self):
+        self.dir = tempfile.mkdtemp()
+        self.frames = [Image.fromarray(
+            np.random.default_rng(i).integers(0, 255, (H, W, 3), dtype=np.uint8), "RGB")
+            for i in range(6)]
+
+    def tearDown(self):
+        shutil.rmtree(self.dir, ignore_errors=True)
+
+    def animation(self, name="a.webp"):
+        p = os.path.join(self.dir, name)
+        self.frames[0].save(p, save_all=True, append_images=self.frames[1:],
+                            duration=67, loop=0, quality=82, method=4)
+        return p
+
+    def test_a_complete_animation_passes(self):
+        post.verify_written(self.animation(), self.frames, (W, H))
+
+    def test_a_single_frame_still_passes(self):
+        p = os.path.join(self.dir, "s.webp")
+        self.frames[0].save(p, quality=88, method=6)
+        post.verify_written(p, self.frames[:1], (W, H))
+
+    def test_a_truncated_file_raises(self):
+        p = self.animation()
+        whole = open(p, "rb").read()
+        open(p, "wb").write(whole[: int(len(whole) * 0.6)])
+        with self.assertRaises(Exception):
+            post.verify_written(p, self.frames, (W, H))
+
+    def test_a_short_animation_raises(self):
+        p = os.path.join(self.dir, "short.webp")
+        self.frames[0].save(p, save_all=True, append_images=self.frames[1:3],
+                            duration=67, loop=0, quality=82, method=4)
+        with self.assertRaises(RuntimeError) as cm:
+            post.verify_written(p, self.frames, (W, H))
+        self.assertIn("frames", str(cm.exception))
+
+    def test_the_wrong_size_raises(self):
+        p = os.path.join(self.dir, "small.webp")
+        self.frames[0].resize((W // 2, H // 2)).save(p, quality=82)
+        with self.assertRaises(RuntimeError) as cm:
+            post.verify_written(p, self.frames[:1], (W, H))
+        self.assertIn("expected", str(cm.exception))
 
 
 if __name__ == "__main__":

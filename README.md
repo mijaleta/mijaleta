@@ -19,7 +19,7 @@
   <p>Python &nbsp;· Django &nbsp;· Java &nbsp;· TypeScript &nbsp;· React &nbsp;· Node.js &nbsp;· PostgreSQL &nbsp;· MongoDB &nbsp;· Redis &nbsp;· Docker &nbsp;· GitLab&nbsp;CI &nbsp;· pytest</p>
 
   <p>
-    <a href="https://github.com/mijaleta/mijaleta/blob/main/.github/workflows/skyline.yml">
+    <a href="https://github.com/mijaleta/mijaleta/tree/main/skyline">
       <picture>
         <source media="(prefers-reduced-motion: reduce)" srcset="https://raw.githubusercontent.com/mijaleta/mijaleta/output/skyline-still.webp" />
         <img src="https://raw.githubusercontent.com/mijaleta/mijaleta/output/skyline.webp" width="600" alt="My GitHub contributions over the last 12 months as a 3D skyline rendered in Blender, with my busiest day marked by a detection box, total contributions and streaks" />

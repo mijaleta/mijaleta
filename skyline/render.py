@@ -27,7 +27,9 @@ ap.add_argument("out")
 ap.add_argument("--frames", type=int, default=48)
 ap.add_argument("--samples", type=int, default=24)
 ap.add_argument("--only", default="")
-ap.add_argument("--percent", type=int, default=100)
+ap.add_argument("--percent", type=int, default=100,
+                help="scale the render; previews the 3D scene only — post.py's HUD "
+                     "is sized for the full 1120px canvas and will overlap below 100")
 args = ap.parse_args()
 os.makedirs(args.out, exist_ok=True)
 data = json.load(open(args.data))
@@ -221,6 +223,9 @@ scene.render.use_persistent_data = True
 scene.render.threads_mode = "AUTO"
 scene.render.resolution_x, scene.render.resolution_y = W_PX, H_PX
 scene.render.resolution_percentage = args.percent
+# --percent scales the written PNGs, so every screen-space number below, and the size
+# post.py reads back, must be in those same pixels or the overlay pass lands elsewhere.
+W_OUT, H_OUT = W_PX * args.percent // 100, H_PX * args.percent // 100
 scene.render.image_settings.file_format = "PNG"
 scene.render.image_settings.color_mode = "RGB"
 scene.view_settings.view_transform = "AgX"
@@ -244,7 +249,7 @@ def setup(i):
 
 def screen(p):
     v = world_to_camera_view(scene, cam, Vector(p))
-    return [round(v.x * W_PX, 2), round((1 - v.y) * H_PX, 2)]
+    return [round(v.x * W_OUT, 2), round((1 - v.y) * H_OUT, 2)]
 
 
 def bbox(date):
@@ -260,7 +265,7 @@ for w, r, d in cells:
         months.append((w, date.strftime("%b")))
 
 frames = [int(s) for s in args.only.split(",")] if args.only else list(range(args.frames))
-proj = {"size": [W_PX, H_PX], "frames": {}}
+proj = {"size": [W_OUT, H_OUT], "frames": {}}
 for i in frames:
     setup(i)
     proj["frames"][i] = {

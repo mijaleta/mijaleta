@@ -79,7 +79,9 @@ python skyline/post.py data.json frames skyline.webp --still skyline.png
 ```
 
 `render.py --only 0 --samples 8` renders a single cheap frame, which is the fast way to iterate on
-the scene. The artifacts these commands leave behind — `data.json`, `frames/`, the images — are
+the scene. `--percent 50` halves the render too, but previews the 3D scene only: `post.py`'s HUD
+is sized in pixels for the full 1120-wide canvas, so its text overlaps at smaller sizes. The
+projections follow the scale correctly, so brackets and month ticks still land on their bars. The artifacts these commands leave behind — `data.json`, `frames/`, the images — are
 gitignored, so a stray `git add -A` cannot commit a few megabytes of render output.
 
 Measured on a `ubuntu-24.04` runner: installing `bpy` 47 s, fetching 3 s, the 48-frame Cycles

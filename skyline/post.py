@@ -27,7 +27,7 @@ AMBER = (255, 138, 28)
 INK = (4, 18, 11)
 WHITE = (236, 239, 245)
 MUTED = (126, 140, 164)
-DIM = (92, 104, 126)
+DIM = (106, 120, 145)   # 4.7:1 on the dark floor; (92, 104, 126) was 3.7:1, under WCAG AA
 
 
 def glow(img, strength=0.85, k1=7, k2=35):

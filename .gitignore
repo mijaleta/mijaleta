@@ -1,2 +1,12 @@
 __pycache__/
 *.pyc
+
+# render artifacts: what the commands in skyline/README.md leave in the working tree.
+# The published copies live on the orphan `output` branch, which the workflow builds
+# in dist/ as its own repository, so nothing here affects what gets published.
+data.json
+frames/
+dist/
+skyline.webp
+skyline.png
+skyline-still.webp

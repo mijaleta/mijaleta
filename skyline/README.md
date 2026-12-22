@@ -66,7 +66,8 @@ python skyline/post.py data.json frames skyline.webp --still skyline.png
 ```
 
 `render.py --only 0 --samples 8` renders a single cheap frame, which is the fast way to iterate on
-the scene.
+the scene. The artifacts these commands leave behind — `data.json`, `frames/`, the images — are
+gitignored, so a stray `git add -A` cannot commit a few megabytes of render output.
 
 Measured on a `ubuntu-24.04` runner: installing `bpy` 47 s, fetching 3 s, the 48-frame Cycles
 render 439 s, compositing 5 s — about nine minutes end to end, comfortably inside the job's

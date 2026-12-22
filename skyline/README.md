@@ -95,3 +95,5 @@ two assertions.
 
 [JetBrains Mono](fonts/OFL-JetBrainsMono.txt) and [Unbounded](fonts/OFL-Unbounded.txt),
 both under the SIL Open Font License; the license files sit beside them in `fonts/`.
+
+<!-- docs-only change: this must not start a render -->

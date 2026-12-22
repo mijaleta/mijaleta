@@ -164,6 +164,28 @@ def finish(frame_bgr, alpha, vig, hud, overlay):
     return Image.fromarray(arr)
 
 
+def check(frames, size):
+    """Fail loudly if the render came out dead.
+
+    fetch.py guards the numbers; nothing guarded the picture. If a Blender upgrade broke a
+    material or the camera, post.py would composite black frames and the workflow would
+    force-push them over a good image, reporting success. Measured on a real render: the
+    skyline half is 0.37 lit and a quarter-turn moves 13 levels; with the 3D pass dead only
+    the HUD survives, leaving that half at 0.000.
+    """
+    W, H = size
+    first = np.asarray(frames[0].convert("RGB"))
+    lit = (first[: H // 2].max(axis=2) > 12).mean()
+    if lit < 0.05:
+        raise RuntimeError(f"the skyline half of the frame is empty ({lit:.3f} lit): the 3D render failed")
+    if len(frames) > 2:
+        ref = first.astype(np.int16)
+        moved = max(np.abs(np.asarray(f.convert("RGB")).astype(np.int16) - ref).mean()
+                    for f in (frames[len(frames) // 4], frames[len(frames) // 2], frames[-1]))
+        if moved < 1.0:
+            raise RuntimeError(f"every frame is identical ({moved:.2f} mean difference): the animation did not run")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("data")
@@ -183,6 +205,7 @@ def main():
         i = int(os.path.basename(f)[2:5])
         phase = 2 * math.pi * 2 * i / max(n, 48)
         frames.append(finish(cv2.imread(f), alpha, vig, hud, frame_overlay((W, H), data, proj["frames"][str(i)], phase)))
+    check(frames, (W, H))
     if a.still:
         frames[0].save(a.still)
     frames[0].save(a.out, save_all=True, append_images=frames[1:], duration=67, loop=0,

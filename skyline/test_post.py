@@ -121,5 +121,38 @@ class Hud(unittest.TestCase):
         self.assertGreater(int(rows.min()), H // 2)
 
 
+class RenderGuard(unittest.TestCase):
+    """The picture's equivalent of fetch.py's markup guard: a dead render must not publish."""
+
+    def frames(self, n=8, lit=True, moving=True):
+        # one fixed pattern, so frames differ only when the camera is said to move
+        bars = np.random.default_rng(0).integers(60, 255, (H // 2 - 60, W, 3), dtype=np.uint8)
+        out = []
+        for i in range(n):
+            a = np.zeros((H, W, 3), np.uint8)
+            if lit:
+                a[60:H // 2] = np.roll(bars, (i * 40) if moving else 0, axis=1)
+            a[H - 60:, 40:300] = 230   # the HUD survives even when the 3D pass dies
+            out.append(Image.fromarray(a, "RGB"))
+        return out
+
+    def test_a_healthy_render_passes(self):
+        post.check(self.frames(), (W, H))
+
+    def test_a_black_skyline_raises(self):
+        with self.assertRaises(RuntimeError) as cm:
+            post.check(self.frames(lit=False), (W, H))
+        self.assertIn("3D render failed", str(cm.exception))
+
+    def test_identical_frames_raise(self):
+        with self.assertRaises(RuntimeError) as cm:
+            post.check(self.frames(moving=False), (W, H))
+        self.assertIn("identical", str(cm.exception))
+
+    def test_a_single_frame_is_not_called_frozen(self):
+        """--only renders one frame; that is not a broken animation."""
+        post.check(self.frames(n=1), (W, H))
+
+
 if __name__ == "__main__":
     unittest.main()

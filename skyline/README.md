@@ -49,6 +49,12 @@ Reads those projections and finishes each frame with OpenCV and Pillow: bloom re
 saturated highlights, a vignette, the detection-style brackets and tags over the peak and today's
 bar, the stats HUD, and rounded corners. Frames are encoded as an animated WebP at 67 ms per frame.
 
+Before writing anything it runs `check()`: the skyline half of the first frame must have some
+light in it, and the frames must differ from one another. `fetch.py` guards the numbers; this
+guards the picture. A real render has that half 0.37 lit and moves 13 levels over a quarter turn,
+while a dead 3D pass leaves only the HUD and that half at 0.000 — so a broken material or camera
+fails the run and leaves the previous image in place, rather than force-pushing black frames.
+
 It also emits a single still frame. The profile README serves that still to anyone whose system
 asks to reduce motion, via `<picture media="(prefers-reduced-motion: reduce)">` — 0.08 MB instead
 of 3.6 MB, and no movement for people who would rather not have any.

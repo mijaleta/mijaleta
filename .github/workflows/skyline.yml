@@ -34,7 +34,7 @@ jobs:
 
       # stdlib only, so it runs before any install and fails in seconds rather than after the render
       - name: Test the fetch logic
-        run: python -m unittest discover -s skyline
+        run: python -m unittest discover -s skyline -p 'test_fetch.py'
 
       - name: Install Blender as a Python module
         run: |
@@ -43,6 +43,10 @@ jobs:
             libx11-6 libxext6 libxrender1 libxfixes3 libxi6 libxxf86vm1 libxkbcommon0 \
             libsm6 libice6 libgl1 libegl1 libvulkan1
           pip install -r skyline/requirements.txt
+
+      # the rest of the suite needs OpenCV and Pillow, so it waits for the install
+      - name: Test the compositor
+        run: python -m unittest discover -s skyline
 
       - name: Fetch the contribution calendar
         env:

@@ -74,16 +74,21 @@ render 439 s, compositing 5 s — about nine minutes end to end, comfortably ins
 
 ## Tests
 
-`fetch.py` decides which numbers the skyline shows, and its fallback parses undocumented markup,
-so it carries a test suite — stdlib `unittest`, no network, no Blender:
+31 cases over the two stages that can be wrong without anything crashing: the numbers the
+skyline claims, and where the labels land. Stdlib `unittest`, no network, no Blender.
 
 ```bash
 python -m unittest discover -s skyline -v
 ```
 
-The workflow runs it before installing Blender, so a mistake there costs seconds rather than the
-seven-minute render. The drift cases are regressions: they fail against the version of `fetch.py`
-that would silently read a changed calendar as a year of zeros.
+`test_fetch.py` is stdlib-only, so the workflow runs it **before** installing Blender — a mistake
+there costs seconds instead of the seven-minute render. `test_post.py` needs OpenCV and Pillow and
+runs straight after the install, still ahead of the render.
+
+Both files are written to fail against the bug they describe, checked by reverting the fix and
+re-running: the calendar-drift cases fail against the `fetch.py` that read a renamed tooltip as a
+year of zeros, and removing the `bounds` clamp from `tag()` or inverting the vignette each break
+two assertions.
 
 ## Fonts
 
